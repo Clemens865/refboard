@@ -1,0 +1,38 @@
+{
+  "name": "refboard",
+  "productName": "Refboard",
+  "version": "0.1.0",
+  "description": "Menu bar app for collecting design references into plain folders",
+  "private": true,
+  "type": "module",
+  "main": "dist/main.js",
+  "scripts": {
+    "build": "node scripts/build.ts",
+    "start": "npm run build && electron .",
+    "test": "node --test 'test/*.test.ts'",
+    "lint": "eslint . && prettier --check .",
+    "format": "prettier --write .",
+    "typecheck": "tsc --noEmit",
+    "icons": "npm run build && electron dist/make-icons.js",
+    "package": "npm run build && electron-builder --mac dir --publish never",
+    "install-app": "npm run package && node scripts/install.ts",
+    "test:e2e": "npm run build && node --test 'test/e2e/*.test.ts'",
+    "release": "npm run build && electron-builder --mac dmg --arm64 --x64 --publish never -c.mac.identity=- -c.directories.output=release/public"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@types/node": "^26.6.12",
+    "electron": "^45.8.2",
+    "electron-builder": "^26.18.0",
+    "esbuild": "^0.28.2",
+    "eslint": "^10.17.0",
+    "playwright-core": "^1.66.1",
+    "prettier": "^3.10.3",
+    "typescript": "^6.0.3",
+    "typescript-eslint": "^8.77.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Clemens865/refboard.git"
+  }
+}

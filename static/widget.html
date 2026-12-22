@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'self'; style-src 'self'"
+    />
+    <title>Refboard icon</title>
+    <link rel="stylesheet" href="widget.css" />
+  </head>
+  <body>
+    <div id="glass">
+      <button id="tile" aria-label="Refboard: drop here to add, click for the menu">
+        <span class="tiles"><i></i><i></i><i></i><i></i></span>
+        <svg class="mark done" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" /></svg>
+        <svg class="mark failed" viewBox="0 0 24 24"><path d="M7 7l10 10M17 7L7 17" /></svg>
+      </button>
+      <button id="eye" aria-label="Show canvas" aria-pressed="false" title="Show or hide canvas">
+        <svg viewBox="0 0 24 24">
+          <path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z" />
+          <circle cx="12" cy="12" r="3" />
+        </svg>
+      </button>
+    </div>
+    <script src="widget.js"></script>
+  </body>
+</html>

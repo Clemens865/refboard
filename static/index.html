@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:"
+    />
+    <title>Refboard</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header>
+      <select id="boards" aria-label="Board"></select>
+      <button id="new" class="icon" title="New board" aria-label="New board">
+        <svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" /></svg>
+      </button>
+      <span class="spacer"></span>
+      <button id="note" class="icon" title="Add a note" aria-label="Add a note">
+        <svg viewBox="0 0 24 24"><path d="M5 4h14v10l-6 6H5zM13 20v-6h6" /></svg>
+      </button>
+      <button id="shot" class="icon" title="Add a screenshot" aria-label="Add a screenshot">
+        <svg viewBox="0 0 24 24">
+          <path
+            d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3"
+          />
+          <circle cx="12" cy="12" r="3" />
+        </svg>
+      </button>
+      <button id="tidy" class="icon" title="Tidy into columns" aria-label="Tidy into columns">
+        <svg viewBox="0 0 24 24">
+          <rect x="4" y="4" width="7" height="9" rx="1.5" />
+          <rect x="13" y="4" width="7" height="5" rx="1.5" />
+          <rect x="4" y="15" width="7" height="5" rx="1.5" />
+          <rect x="13" y="11" width="7" height="9" rx="1.5" />
+        </svg>
+      </button>
+      <button id="fit" class="icon" title="Show everything" aria-label="Show everything">
+        <svg viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-7 7M10 20H4v-6M4 20l7-7" /></svg>
+      </button>
+      <button
+        id="pin"
+        class="icon"
+        title="Keep on top"
+        aria-label="Keep on top"
+        aria-pressed="false"
+      >
+        <svg viewBox="0 0 24 24"><path d="M9 4h6l-1 6 3 3v2H7v-2l3-3zM12 15v5" /></svg>
+      </button>
+      <button
+        id="reveal"
+        class="icon"
+        title="Show folder in Finder"
+        aria-label="Show folder in Finder"
+      >
+        <svg viewBox="0 0 24 24">
+          <path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
+        </svg>
+      </button>
+      <button id="copy" class="primary" title="Copy the folder path for Claude">Copy path</button>
+    </header>
+    <main id="view" tabindex="0" aria-label="Canvas">
+      <div id="world"></div>
+      <section id="empty" hidden>
+        <h1>Nothing here yet</h1>
+        <p>Drag images, files or links in, or use these from any app:</p>
+        <dl>
+          <dt><kbd>⌃</kbd><kbd>⌥</kbd><kbd>V</kbd></dt>
+          <dd>Add whatever you copied</dd>
+          <dt><kbd>⌃</kbd><kbd>⌥</kbd><kbd>S</kbd></dt>
+          <dd>Screenshot part of the screen</dd>
+          <dt><kbd>⌃</kbd><kbd>⌥</kbd><kbd>L</kbd></dt>
+          <dd>Add the web page you are on</dd>
+          <dt><kbd>⌃</kbd><kbd>⌥</kbd><kbd>B</kbd></dt>
+          <dd>Show or hide this canvas</dd>
+        </dl>
+      </section>
+    </main>
+    <dialog id="dialog">
+      <form method="dialog">
+        <label for="name">Board name</label>
+        <input id="name" autocomplete="off" spellcheck="false" placeholder="Project or client" />
+        <p id="error" role="alert"></p>
+        <div class="row">
+          <button type="button" id="cancel">Cancel</button>
+          <button type="submit" class="primary">Create board</button>
+        </div>
+      </form>
+    </dialog>
+    <script src="renderer.js"></script>
+  </body>
+</html>

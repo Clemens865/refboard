@@ -1,0 +1,372 @@
+/* Frosted glass over the desktop blur; light always comes from the top left. */
+:root {
+  color-scheme: light dark;
+  --ink: light-dark(#0f3438, #e6f5f3);
+  --soft: light-dark(#3c6064, #a5c7c8);
+  --accent: light-dark(#17777d, #6fd0cd);
+  --on-accent: light-dark(#fff, #06282c);
+  --wash: light-dark(rgb(233 246 244 / 72%), rgb(12 38 44 / 74%));
+  --aqua: light-dark(rgb(150 222 214 / 55%), rgb(28 104 106 / 45%));
+  --sky: light-dark(rgb(150 200 236 / 55%), rgb(28 78 118 / 45%));
+  --glass: light-dark(rgb(255 255 255 / 58%), rgb(140 200 205 / 14%));
+  --glass-strong: light-dark(rgb(255 255 255 / 88%), rgb(26 62 69 / 94%));
+  --rim: light-dark(rgb(255 255 255 / 85%), rgb(200 240 240 / 22%));
+  --shine: light-dark(#fff, rgb(220 250 250 / 40%));
+  --edge: light-dark(rgb(40 110 125 / 20%), rgb(160 220 222 / 20%));
+  --paper: light-dark(#fff, #1c4149);
+  --lift: light-dark(rgb(24 92 112 / 15%), rgb(0 18 24 / 32%));
+  font:
+    13px/1.4 -apple-system,
+    system-ui,
+    sans-serif;
+}
+* {
+  box-sizing: border-box;
+}
+[hidden] {
+  display: none !important;
+}
+body {
+  margin: 0;
+  height: 100vh;
+  overflow: hidden;
+  background:
+    radial-gradient(90% 80% at 8% 0%, var(--aqua), transparent 70%),
+    radial-gradient(90% 90% at 100% 100%, var(--sky), transparent 70%), var(--wash);
+  color: var(--ink);
+  user-select: none;
+}
+header {
+  position: absolute;
+  z-index: 2;
+  top: 10px;
+  left: 10px;
+  right: 10px;
+  height: 44px;
+  display: flex;
+  gap: 4px;
+  align-items: center;
+  padding: 0 7px 0 78px;
+  border-radius: 22px;
+  background: var(--glass);
+  backdrop-filter: blur(22px) saturate(1.5);
+  box-shadow:
+    inset 0 0 0 1px var(--rim),
+    inset 0 1px 0 var(--shine),
+    0 4px 16px var(--lift);
+  -webkit-app-region: drag;
+}
+header > :not(.spacer) {
+  -webkit-app-region: no-drag;
+}
+.spacer {
+  flex: 1;
+}
+button,
+select,
+input {
+  font: inherit;
+  color: inherit;
+  height: 30px;
+  border-radius: 15px;
+  border: 0;
+  background: transparent;
+  padding: 0 13px;
+  white-space: nowrap;
+  flex: none;
+  transition:
+    background 0.15s,
+    box-shadow 0.15s,
+    transform 0.15s;
+}
+select {
+  font-weight: 600;
+  max-width: 190px;
+  appearance: none;
+  padding-right: 28px;
+  text-overflow: ellipsis;
+  background:
+    no-repeat right 11px center / 9px
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%232f8d93' stroke-width='1.8' stroke-linecap='round'/%3E%3C/svg%3E"),
+    var(--glass);
+  box-shadow:
+    inset 0 0 0 1px var(--rim),
+    inset 0 1px 0 var(--shine),
+    0 1px 4px var(--lift);
+}
+button:hover {
+  background: var(--glass);
+  box-shadow:
+    inset 0 0 0 1px var(--rim),
+    inset 0 1px 0 var(--shine),
+    0 1px 5px var(--lift);
+}
+button[aria-pressed='true'] {
+  color: var(--on-accent);
+  background: var(--accent);
+}
+button.primary {
+  font-weight: 600;
+  color: var(--on-accent);
+  background: linear-gradient(color-mix(in srgb, var(--accent) 86%, #fff), var(--accent));
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 45%),
+    0 2px 7px var(--lift);
+}
+button.primary:hover {
+  background: color-mix(in srgb, var(--accent) 92%, var(--ink));
+}
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+main {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  outline: none;
+}
+main.over {
+  box-shadow: inset 0 0 0 3px var(--accent);
+  border-radius: 12px;
+}
+main.panning {
+  cursor: grabbing;
+}
+#world {
+  position: absolute;
+  transform-origin: 0 0;
+}
+#empty {
+  position: absolute;
+  inset: 60px 0 0;
+  margin: auto;
+  width: 360px;
+  height: fit-content;
+  pointer-events: none;
+}
+#empty h1 {
+  font-size: 22px;
+  margin: 0 0 4px;
+}
+#empty p {
+  color: var(--soft);
+  margin: 0 0 20px;
+}
+dl {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 10px 16px;
+  margin: 0;
+}
+dd {
+  margin: 0;
+  align-self: center;
+}
+kbd {
+  display: inline-block;
+  font: inherit;
+  min-width: 24px;
+  text-align: center;
+  padding: 2px 5px;
+  margin-right: 3px;
+  border-radius: 8px;
+  background: var(--glass);
+  box-shadow:
+    inset 0 0 0 1px var(--rim),
+    inset 0 1px 0 var(--shine),
+    0 1px 4px var(--lift);
+}
+.item {
+  position: absolute;
+}
+.frame {
+  width: 100%;
+  height: 100%;
+  background: var(--paper);
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow:
+    0 0 0 1px var(--edge),
+    0 6px 20px var(--lift);
+}
+.frame img {
+  display: block;
+  width: 100%;
+  pointer-events: none;
+}
+.frame.single img {
+  height: 100%;
+  object-fit: contain;
+}
+.item.selected .frame {
+  outline: calc(3px / var(--zoom, 1)) solid var(--accent);
+}
+.status {
+  height: 100%;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 8px;
+  padding: 16px;
+  color: var(--soft);
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+.status button {
+  background: var(--glass);
+  box-shadow: 0 0 0 1px var(--edge);
+}
+.text {
+  height: 100%;
+  padding: 18px 20px;
+  font-size: 16px;
+  line-height: 1.5;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+textarea {
+  display: block;
+  width: 100%;
+  resize: none;
+  font: inherit;
+  color: inherit;
+  background: var(--paper);
+  border: 0;
+  border-radius: 12px;
+  outline: 0;
+  padding: 9px 12px;
+  user-select: text;
+}
+.frame textarea {
+  height: 100%;
+  padding: 18px 20px;
+  font-size: 16px;
+  line-height: 1.5;
+}
+.caption {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  right: 0;
+}
+.caption .line {
+  display: flex;
+  gap: 8px;
+  white-space: nowrap;
+}
+.caption b {
+  font-variant-numeric: tabular-nums;
+}
+.item.selected .caption b {
+  color: var(--accent);
+}
+.caption .name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  color: var(--soft);
+}
+.caption .remark {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.item.selected .caption {
+  z-index: 1;
+}
+.caption textarea {
+  margin-top: 6px;
+  height: 64px;
+  box-shadow:
+    0 0 0 1px var(--edge),
+    0 4px 14px var(--lift);
+}
+.grip {
+  position: absolute;
+  right: calc(-7px / var(--zoom, 1));
+  bottom: calc(-7px / var(--zoom, 1));
+  width: calc(14px / var(--zoom, 1));
+  height: calc(14px / var(--zoom, 1));
+  border-radius: 50%;
+  border: calc(2px / var(--zoom, 1)) solid #fff;
+  background: var(--accent);
+  cursor: nwse-resize;
+}
+dialog {
+  width: 340px;
+  border: 0;
+  border-radius: 24px;
+  background: var(--glass-strong);
+  backdrop-filter: blur(30px) saturate(1.5);
+  box-shadow:
+    inset 0 0 0 1px var(--rim),
+    0 12px 36px var(--lift);
+  color: var(--ink);
+  padding: 22px;
+}
+dialog::backdrop {
+  background: light-dark(rgb(190 226 228 / 45%), rgb(6 28 33 / 50%));
+}
+dialog label {
+  font-weight: 600;
+}
+dialog input {
+  width: 100%;
+  margin-top: 8px;
+  background: var(--paper);
+  box-shadow: 0 0 0 1px var(--edge);
+  user-select: text;
+}
+#error {
+  color: var(--accent);
+  margin: 6px 0;
+  min-height: 18px;
+}
+.row {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}
+body.toast {
+  display: flex;
+  flex-direction: column;
+  background: var(--wash);
+  padding: 0 18px;
+  justify-content: center;
+}
+.toast strong,
+.toast span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.toast span {
+  color: var(--soft);
+}
+
+.icon {
+  width: 32px;
+  padding: 0;
+  display: grid;
+  place-items: center;
+}
+.icon svg {
+  width: 17px;
+  height: 17px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+button:active {
+  transform: scale(0.96);
+}
+#copy {
+  margin-left: 4px;
+}
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+  }
+}

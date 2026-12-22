@@ -1,0 +1,22 @@
+appId: com.refboard.app
+productName: Refboard
+directories:
+  output: release
+files:
+  - dist/**
+  - '!dist/make-icons.*'
+  - '!**/*.map'
+mac:
+  category: public.app-category.graphics-design
+  icon: build/icon.png
+  hardenedRuntime: false
+  notarize: false
+  extendInfo:
+    LSUIElement: true
+    NSAppleEventsUsageDescription: Refboard reads the address of the page you are on when you add it or take a screenshot of it.
+  # Local use only: skipping Apple's timestamp server turns minutes of signing into seconds.
+  timestamp: none
+electronLanguages: [en, de]
+dmg:
+  title: Refboard
+  artifactName: Refboard-${version}-${arch}.dmg
